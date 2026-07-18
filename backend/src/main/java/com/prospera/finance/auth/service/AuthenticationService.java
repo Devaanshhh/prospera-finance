@@ -4,6 +4,9 @@ import com.prospera.finance.auth.dto.LoginRequest;
 import com.prospera.finance.auth.dto.LoginResponse;
 import com.prospera.finance.user.entity.User;
 import com.prospera.finance.user.repository.UserRepository;
+
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import com.prospera.finance.auth.jwt.JwtService;
@@ -14,29 +17,40 @@ public class AuthenticationService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
     private final JwtService jwtService;
-    public AuthenticationService(UserRepository userRepository,
-                                PasswordEncoder passwordEncoder,
-                                JwtService jwtService) {
+    private final AuthenticationManager authenticationManager;
+    public AuthenticationService(
+        UserRepository userRepository,
+        PasswordEncoder passwordEncoder,
+        JwtService jwtService,
+        AuthenticationManager authenticationManager) {
 
-        this.userRepository = userRepository;
-        this.passwordEncoder = passwordEncoder;
-        this.jwtService = jwtService;
-    }
+    this.userRepository = userRepository;
+    this.passwordEncoder = passwordEncoder;
+    this.jwtService = jwtService;
+    this.authenticationManager = authenticationManager;
+}
 
     public LoginResponse login(LoginRequest request) {
 
-        User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() -> new RuntimeException("Invalid email or password"));
+    // Authenticate the user
+    authenticationManager.authenticate(
+            new UsernamePasswordAuthenticationToken(
+                    request.getEmail(),
+                    request.getPassword()
+            )
+    );
 
-        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-            throw new RuntimeException("Invalid email or password");
-        }
+    // Fetch the authenticated user
+    User user = userRepository.findByEmail(request.getEmail())
+            .orElseThrow(() -> new RuntimeException("User not found"));
 
-        String token = jwtService.generateToken(user.getEmail());
+    // Generate JWT
+    String token = jwtService.generateToken(user.getEmail());
 
-        return new LoginResponse(
-        token,
-        "Login successful"
-        );
-    }
+    // Return response
+    return new LoginResponse(
+            token,
+            "Login successful"
+    );
+}
 }
