@@ -1,0 +1,62 @@
+package com.prospera.finance.expense.controller;
+
+import com.prospera.finance.expense.dto.CreateExpenseRequest;
+import com.prospera.finance.expense.dto.ExpenseResponse;
+import com.prospera.finance.expense.service.ExpenseService;
+import jakarta.validation.Valid;
+import org.springframework.security.core.Authentication;
+import org.springframework.web.bind.annotation.*;
+import java.util.List;
+@RestController
+@RequestMapping("/api/expenses")
+public class ExpenseController {
+
+    private final ExpenseService expenseService;
+
+    public ExpenseController(ExpenseService expenseService) {
+        this.expenseService = expenseService;
+    }
+
+    @PostMapping
+    public ExpenseResponse createExpense(
+            @Valid @RequestBody CreateExpenseRequest request,
+            Authentication authentication) {
+
+        return expenseService.createExpense(
+                request,
+                authentication.getName()
+        );
+    }
+    @GetMapping
+public List<ExpenseResponse> getMyExpenses(
+        Authentication authentication) {
+
+    return expenseService.getMyExpenses(
+            authentication.getName()
+    );
+}
+@PutMapping("/{id}")
+public ExpenseResponse updateExpense(
+        @PathVariable Long id,
+        @Valid @RequestBody CreateExpenseRequest request,
+        Authentication authentication) {
+
+    return expenseService.updateExpense(
+            id,
+            request,
+            authentication.getName()
+    );
+}
+@DeleteMapping("/{id}")
+public String deleteExpense(
+        @PathVariable Long id,
+        Authentication authentication) {
+
+    expenseService.deleteExpense(
+            id,
+            authentication.getName()
+    );
+
+    return "Expense deleted successfully";
+}
+}
