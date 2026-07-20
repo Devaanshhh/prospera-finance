@@ -36,16 +36,18 @@ public class ExpenseService {
         expense.setAmount(request.getAmount());
         expense.setExpenseDate(request.getExpenseDate());
         expense.setDescription(request.getDescription());
+        expense.setCategory(request.getCategory());
         expense.setUser(user);
 
         Expense savedExpense = expenseRepository.save(expense);
 
         return new ExpenseResponse(
-                savedExpense.getId(),
-                savedExpense.getTitle(),
-                savedExpense.getAmount(),
-                savedExpense.getExpenseDate(),
-                savedExpense.getDescription()
+        savedExpense.getId(),
+        savedExpense.getTitle(),
+        savedExpense.getAmount(),
+        savedExpense.getExpenseDate(),
+        savedExpense.getDescription(),
+        savedExpense.getCategory()
         );
     }
     public List<ExpenseResponse> getMyExpenses(String email) {
@@ -60,7 +62,8 @@ public class ExpenseService {
                     expense.getTitle(),
                     expense.getAmount(),
                     expense.getExpenseDate(),
-                    expense.getDescription()
+                    expense.getDescription(),
+                    expense.getCategory()
             ))
             .toList();
     }
@@ -83,7 +86,7 @@ public class ExpenseService {
     expense.setAmount(request.getAmount());
     expense.setExpenseDate(request.getExpenseDate());
     expense.setDescription(request.getDescription());
-
+    expense.setCategory(request.getCategory());
     Expense updatedExpense = expenseRepository.save(expense);
 
     return new ExpenseResponse(
@@ -91,7 +94,8 @@ public class ExpenseService {
             updatedExpense.getTitle(),
             updatedExpense.getAmount(),
             updatedExpense.getExpenseDate(),
-            updatedExpense.getDescription()
+            updatedExpense.getDescription(),
+            updatedExpense.getCategory()
     );
 }
 public void deleteExpense(Long id, String email) {

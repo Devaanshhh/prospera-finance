@@ -3,7 +3,7 @@ package com.prospera.finance.expense.dto;
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
-
+import com.prospera.finance.common.enums.ExpenseCategory;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -20,6 +20,8 @@ public class CreateExpenseRequest {
     private LocalDate expenseDate;
 
     private String description;
+    @NotNull
+    private ExpenseCategory category;
 
     public CreateExpenseRequest() {
     }
@@ -54,5 +56,12 @@ public class CreateExpenseRequest {
 
     public void setDescription(String description) {
         this.description = description;
+    }
+    public ExpenseCategory getCategory() {
+    return category;
+    }
+
+    public void setCategory(ExpenseCategory category) {
+        this.category = category;
     }
 }

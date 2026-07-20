@@ -1,9 +1,9 @@
 package com.prospera.finance.expense.entity;
 
 import com.prospera.finance.common.entity.BaseEntity;
+import com.prospera.finance.common.enums.ExpenseCategory;
 import com.prospera.finance.user.entity.User;
 import jakarta.persistence.*;
-
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
@@ -31,22 +31,28 @@ public class Expense extends BaseEntity {
     @JoinColumn(name = "user_id", nullable = false)
     private User user;
 
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private ExpenseCategory category;
+
     public Expense() {
     }
 
     public Expense(Long id,
-                   String title,
-                   BigDecimal amount,
-                   LocalDate expenseDate,
-                   String description,
-                   User user) {
-        this.id = id;
-        this.title = title;
-        this.amount = amount;
-        this.expenseDate = expenseDate;
-        this.description = description;
-        this.user = user;
-    }
+               String title,
+               BigDecimal amount,
+               LocalDate expenseDate,
+               String description,
+               User user,
+               ExpenseCategory category) {
+    this.id = id;
+    this.title = title;
+    this.amount = amount;
+    this.expenseDate = expenseDate;
+    this.description = description;
+    this.user = user;
+    this.category = category;
+}
 
     public Long getId() {
         return id;
@@ -91,4 +97,11 @@ public class Expense extends BaseEntity {
     public void setUser(User user) {
         this.user = user;
     }
+    public ExpenseCategory getCategory() {
+    return category;
+}
+
+public void setCategory(ExpenseCategory category) {
+    this.category = category;
+}
 }
