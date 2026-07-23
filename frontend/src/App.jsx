@@ -2,10 +2,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Login from "./pages/Login/Login";
 import Register from "./pages/Register/Register";
-
-function Dashboard() {
-    return <h1>Dashboard</h1>;
-}
+import Dashboard from "./pages/Dashboard/Dashboard";
 
 function App() {
     return (

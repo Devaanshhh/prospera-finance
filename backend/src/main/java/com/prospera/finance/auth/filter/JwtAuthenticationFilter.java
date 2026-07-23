@@ -43,7 +43,14 @@ protected void doFilterInternal(
     }
 
     String jwt = authHeader.substring(7);
-    String email = jwtService.extractEmail(jwt);
+String email = null;
+
+try {
+    email = jwtService.extractEmail(jwt);
+} catch (Exception e) {
+    filterChain.doFilter(request, response);
+    return;
+}
 
     if (email != null &&
             SecurityContextHolder.getContext().getAuthentication() == null) {
