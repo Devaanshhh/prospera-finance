@@ -1,12 +1,14 @@
 package com.prospera.finance.expense.controller;
 
 import com.prospera.finance.expense.dto.CreateExpenseRequest;
+import com.prospera.finance.expense.dto.DashboardResponse;
 import com.prospera.finance.expense.dto.ExpenseResponse;
 import com.prospera.finance.expense.service.ExpenseService;
 import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 import java.util.List;
+import com.prospera.finance.expense.dto.DashboardResponse;
 @RestController
 @RequestMapping("/api/expenses")
 public class ExpenseController {
@@ -16,6 +18,14 @@ public class ExpenseController {
     public ExpenseController(ExpenseService expenseService) {
         this.expenseService = expenseService;
     }
+    @GetMapping("/dashboard")
+public DashboardResponse getDashboard(
+        Authentication authentication) {
+
+    return expenseService.getDashboardStats(
+            authentication.getName()
+    );
+}
 
     @PostMapping
     public ExpenseResponse createExpense(

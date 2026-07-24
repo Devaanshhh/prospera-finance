@@ -1,6 +1,7 @@
 package com.prospera.finance.expense.service;
 
 import com.prospera.finance.expense.dto.CreateExpenseRequest;
+import com.prospera.finance.expense.dto.DashboardResponse;
 import com.prospera.finance.expense.dto.ExpenseResponse;
 import com.prospera.finance.expense.entity.Expense;
 import com.prospera.finance.expense.repository.ExpenseRepository;
@@ -8,7 +9,9 @@ import com.prospera.finance.user.entity.User;
 import com.prospera.finance.user.repository.UserRepository;
 import org.springframework.stereotype.Service;
 import java.util.List;
-
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import com.prospera.finance.common.enums.ExpenseCategory;
 @Service
 public class ExpenseService {
 
@@ -111,5 +114,33 @@ public void deleteExpense(Long id, String email) {
     }
 
     expenseRepository.delete(expense);
+}
+        public DashboardResponse getDashboardStats(String email) {
+
+    User user = userRepository.findByEmail(email)
+            .orElseThrow(() -> new RuntimeException("User not found"));
+
+    BigDecimal totalExpenses =
+            expenseRepository.getTotalExpensesByUser(user);
+
+    BigDecimal monthlyExpenses =
+            expenseRepository.getExpensesBetweenDates(
+                    user,
+                    LocalDate.now().withDayOfMonth(1),
+                    LocalDate.now()
+            );
+
+    long totalTransactions =
+            expenseRepository.countByUser(user);
+
+        String topCategory =
+        expenseRepository.findTopCategoryByUser(user.getId());
+
+    return new DashboardResponse(
+        totalExpenses,
+        monthlyExpenses,
+        totalTransactions,
+        topCategory != null ? topCategory : "N/A"
+    );
 }
 }
