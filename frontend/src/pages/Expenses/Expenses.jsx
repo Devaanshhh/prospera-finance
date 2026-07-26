@@ -148,13 +148,13 @@ function Expenses() {
 
       {showModal && (
         <AddExpenseModal
-          closeModal={() => {
-            setShowModal(false);
-            setEditingExpense(null);
-          }}
-          refreshExpenses={fetchExpenses}
-          editingExpense={editingExpense}
-        />
+  closeModal={() => {
+    setShowModal(false);
+    setEditingExpense(null);
+  }}
+  refreshExpenses={fetchExpenses}
+  expense={editingExpense}
+/>
       )}
 
     </div>

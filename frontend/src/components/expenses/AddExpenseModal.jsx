@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import api from "../../api/axios";
 
 function AddExpenseModal({
@@ -7,18 +7,38 @@ function AddExpenseModal({
   editingExpense,
 }) {
   const [form, setForm] = useState({
-    title: editingExpense?.title || "",
-    amount: editingExpense?.amount || "",
-    category: editingExpense?.category || "FOOD",
-    expenseDate: editingExpense?.expenseDate || "",
-    description: editingExpense?.description || "",
+    title: "",
+    amount: "",
+    category: "FOOD",
+    expenseDate: "",
+    description: "",
   });
 
+  useEffect(() => {
+    if (editingExpense) {
+      setForm({
+        title: editingExpense.title || "",
+        amount: editingExpense.amount || "",
+        category: editingExpense.category || "FOOD",
+        expenseDate: editingExpense.expenseDate || "",
+        description: editingExpense.description || "",
+      });
+    } else {
+      setForm({
+        title: "",
+        amount: "",
+        category: "FOOD",
+        expenseDate: "",
+        description: "",
+      });
+    }
+  }, [editingExpense]);
+
   const handleChange = (e) => {
-    setForm({
-      ...form,
+    setForm((prev) => ({
+      ...prev,
       [e.target.name]: e.target.value,
-    });
+    }));
   };
 
   const handleSubmit = async (e) => {
@@ -46,10 +66,8 @@ function AddExpenseModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-black/50 flex justify-center items-center">
-
-      <div className="bg-white rounded-xl w-[450px] p-6">
-
+    <div className="fixed inset-0 bg-black/50 flex justify-center items-center z-50">
+      <div className="bg-white rounded-xl w-[450px] p-6 shadow-xl">
         <h2 className="text-2xl font-bold mb-6">
           {editingExpense ? "Edit Expense" : "Add Expense"}
         </h2>
@@ -106,10 +124,10 @@ function AddExpenseModal({
             value={form.description}
             onChange={handleChange}
             className="w-full border rounded p-3"
+            rows={3}
           />
 
           <div className="flex justify-end gap-3">
-
             <button
               type="button"
               onClick={closeModal}
@@ -124,13 +142,10 @@ function AddExpenseModal({
             >
               {editingExpense ? "Update" : "Save"}
             </button>
-
           </div>
 
         </form>
-
       </div>
-
     </div>
   );
 }
