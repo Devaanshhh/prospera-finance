@@ -143,4 +143,56 @@ public void deleteExpense(Long id, String email) {
         topCategory != null ? topCategory : "N/A"
     );
 }
+public List<ExpenseResponse> searchExpenses(
+        String email,
+        String keyword
+) {
+
+    User user = userRepository.findByEmail(email)
+            .orElseThrow(() -> new RuntimeException("User not found"));
+
+    return expenseRepository
+            .searchExpenses(user, keyword)
+            .stream()
+            .map(expense -> new ExpenseResponse(
+                    expense.getId(),
+                    expense.getTitle(),
+                    expense.getAmount(),
+                    expense.getExpenseDate(),
+                    expense.getDescription(),
+                    expense.getCategory()
+            ))
+            .toList();
+}
+public List<ExpenseResponse> filterExpenses(
+        String email,
+        ExpenseCategory category,
+        LocalDate expenseDate
+) {
+
+    User user = userRepository.findByEmail(email)
+            .orElseThrow(() -> new RuntimeException("User not found"));
+
+    List<Expense> expenses;
+
+    if (category == null) {
+        expenses = expenseRepository.findByUserOrderByExpenseDateDesc(user);
+    } else {
+        expenses = expenseRepository.findByUserAndCategoryOrderByExpenseDateDesc(
+                user,
+                category
+        );
+    }
+
+    return expenses.stream()
+            .map(expense -> new ExpenseResponse(
+                    expense.getId(),
+                    expense.getTitle(),
+                    expense.getAmount(),
+                    expense.getExpenseDate(),
+                    expense.getDescription(),
+                    expense.getCategory()
+            ))
+            .toList();
+}
 }

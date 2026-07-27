@@ -53,8 +53,17 @@ function AddExpenseModal({
         alert("Expense Added Successfully!");
       }
 
-      refreshExpenses();
-      closeModal();
+      await refreshExpenses();
+
+      setForm({
+        title: "",
+        amount: "",
+        category: "FOOD",
+        expenseDate: "",
+        description: "",
+      });
+
+closeModal();
     } catch (error) {
       console.error(error);
       alert(

@@ -1,5 +1,6 @@
 package com.prospera.finance.expense.controller;
 
+import com.prospera.finance.common.enums.ExpenseCategory;
 import com.prospera.finance.expense.dto.CreateExpenseRequest;
 import com.prospera.finance.expense.dto.DashboardResponse;
 import com.prospera.finance.expense.dto.ExpenseResponse;
@@ -7,6 +8,8 @@ import com.prospera.finance.expense.service.ExpenseService;
 import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDate;
 import java.util.List;
 import com.prospera.finance.expense.dto.DashboardResponse;
 @RestController
@@ -68,5 +71,27 @@ public String deleteExpense(
     );
 
     return "Expense deleted successfully";
+}
+@GetMapping("/search")
+public List<ExpenseResponse> searchExpenses(
+        @RequestParam String keyword,
+        Authentication authentication
+) {
+    return expenseService.searchExpenses(
+            authentication.getName(),
+            keyword
+    );
+}
+@GetMapping("/filter")
+public List<ExpenseResponse> filterExpenses(
+        Authentication authentication,
+        @RequestParam(required = false) ExpenseCategory category,
+        @RequestParam(required = false) LocalDate expenseDate) {
+
+    return expenseService.filterExpenses(
+            authentication.getName(),
+            category,
+            expenseDate
+    );
 }
 }
