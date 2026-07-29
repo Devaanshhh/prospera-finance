@@ -6,6 +6,7 @@ const Sidebar = () => {
   const menuItems = [
     { name: "Dashboard", path: "/dashboard" },
     { name: "Expenses", path: "/expenses" },
+    { name: "Income", path: "/income" },
     { name: "Analytics", path: "/analytics" },
     { name: "Settings", path: "/settings" },
   ];
