@@ -88,4 +88,17 @@ public interface ExpenseRepository extends JpaRepository<Expense, Long> {
             ExpenseCategory category,
             LocalDate expenseDate
     );
+    @Query("""
+    SELECT COALESCE(SUM(e.amount), 0)
+    FROM Expense e
+    WHERE e.user = :user
+    AND e.category = :category
+    AND e.expenseDate BETWEEN :startDate AND :endDate
+    """)
+BigDecimal getCategoryExpensesBetweenDates(
+        @Param("user") User user,
+        @Param("category") ExpenseCategory category,
+        @Param("startDate") LocalDate startDate,
+        @Param("endDate") LocalDate endDate
+);
 }
