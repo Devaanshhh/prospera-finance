@@ -6,6 +6,7 @@ import Dashboard from "./pages/Dashboard/Dashboard";
 import Expenses from "./pages/Expenses/Expenses";
 import Income from "./pages/Income/Income";
 import Analytics from "./pages/Analytics/Analytics";
+import Budget from "./pages/Budget/Budget";
 
 function App() {
   return (
@@ -18,6 +19,7 @@ function App() {
         <Route path="/expenses" element={<Expenses />} />
         <Route path="/income" element={<Income />} />
         <Route path="/analytics" element={<Analytics />} />
+        <Route path="/budget" element={<Budget />} />
       </Routes>
     </BrowserRouter>
   );

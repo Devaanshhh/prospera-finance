@@ -4,12 +4,13 @@ const Sidebar = () => {
   const navigate = useNavigate();
 
   const menuItems = [
-    { name: "Dashboard", path: "/dashboard" },
-    { name: "Expenses", path: "/expenses" },
-    { name: "Income", path: "/income" },
-    { name: "Analytics", path: "/analytics" },
-    { name: "Settings", path: "/settings" },
-  ];
+  { name: "Dashboard", path: "/dashboard" },
+  { name: "Expenses", path: "/expenses" },
+  { name: "Income", path: "/income" },
+  { name: "Budget", path: "/budget" },
+  { name: "Analytics", path: "/analytics" },
+  { name: "Settings", path: "/settings" },
+];
 
   const handleLogout = () => {
     localStorage.removeItem("token");
