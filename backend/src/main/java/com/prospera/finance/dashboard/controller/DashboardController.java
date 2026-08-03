@@ -8,7 +8,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 import com.prospera.finance.dashboard.dto.CategoryBreakdownResponse;
 import java.util.List;
-
+import com.prospera.finance.dashboard.dto.IncomeExpenseResponse;
 @RestController
 @RequestMapping("/api/dashboard")
 public class DashboardController {
@@ -29,6 +29,14 @@ public class DashboardController {
         Authentication authentication) {
 
         return dashboardService.getCategoryBreakdown(
+            authentication.getName()
+    );
+}
+@GetMapping("/income-vs-expense")
+public List<IncomeExpenseResponse> getIncomeVsExpense(
+        Authentication authentication
+) {
+    return dashboardService.getIncomeVsExpense(
             authentication.getName()
     );
 }

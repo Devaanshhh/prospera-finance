@@ -101,4 +101,20 @@ BigDecimal getCategoryExpensesBetweenDates(
         @Param("startDate") LocalDate startDate,
         @Param("endDate") LocalDate endDate
 );
+@Query(value = """
+        SELECT
+            TO_CHAR(expense_date, 'Mon') AS month,
+            COALESCE(SUM(amount), 0) AS total_amount
+        FROM expenses
+        WHERE user_id = :userId
+        AND expense_date >= CURRENT_DATE - INTERVAL '5 months'
+        GROUP BY
+            DATE_TRUNC('month', expense_date),
+            TO_CHAR(expense_date, 'Mon')
+        ORDER BY
+            DATE_TRUNC('month', expense_date)
+        """, nativeQuery = true)
+List<Object[]> getMonthlySpending(
+        @Param("userId") Long userId
+);
 }

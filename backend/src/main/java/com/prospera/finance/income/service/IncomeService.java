@@ -8,9 +8,11 @@ import com.prospera.finance.income.repository.IncomeRepository;
 import com.prospera.finance.user.entity.User;
 import com.prospera.finance.user.repository.UserRepository;
 import org.springframework.stereotype.Service;
+import com.prospera.finance.income.dto.MonthlyIncomeResponse;
 
-import java.time.LocalDate;
+import java.math.BigDecimal;
 import java.util.List;
+import java.time.LocalDate;
 
 @Service
 public class IncomeService {
@@ -169,5 +171,22 @@ private IncomeResponse mapToIncomeResponse(
             income.getCategory()
     );
 }
+public List<MonthlyIncomeResponse> getMonthlyIncome(
+        String email
+) {
 
+    User user = userRepository.findByEmail(email)
+            .orElseThrow(
+                    () -> new RuntimeException("User not found")
+            );
+
+    return incomeRepository
+            .getMonthlyIncome(user.getId())
+            .stream()
+            .map(row -> new MonthlyIncomeResponse(
+                    (String) row[0],
+                    (BigDecimal) row[1]
+            ))
+            .toList();
+}
 }

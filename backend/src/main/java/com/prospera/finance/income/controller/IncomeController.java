@@ -3,6 +3,7 @@ package com.prospera.finance.income.controller;
 import com.prospera.finance.common.enums.IncomeCategory;
 import com.prospera.finance.income.dto.CreateIncomeRequest;
 import com.prospera.finance.income.dto.IncomeResponse;
+import com.prospera.finance.income.dto.MonthlyIncomeResponse;
 import com.prospera.finance.income.service.IncomeService;
 import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
@@ -79,5 +80,12 @@ public List<IncomeResponse> filterIncome(
             incomeDate
     );
 }
-
+@GetMapping("/monthly-income")
+public List<MonthlyIncomeResponse> getMonthlyIncome(
+        Authentication authentication
+) {
+    return incomeService.getMonthlyIncome(
+            authentication.getName()
+    );
+}
 }

@@ -3,6 +3,7 @@ package com.prospera.finance.expense.service;
 import com.prospera.finance.expense.dto.CreateExpenseRequest;
 import com.prospera.finance.expense.dto.DashboardResponse;
 import com.prospera.finance.expense.dto.ExpenseResponse;
+import com.prospera.finance.expense.dto.MonthlySpendingResponse;
 import com.prospera.finance.expense.entity.Expense;
 import com.prospera.finance.expense.repository.ExpenseRepository;
 import com.prospera.finance.user.entity.User;
@@ -192,6 +193,21 @@ public List<ExpenseResponse> filterExpenses(
                     expense.getExpenseDate(),
                     expense.getDescription(),
                     expense.getCategory()
+            ))
+            .toList();
+}
+public List<MonthlySpendingResponse> getMonthlySpending(
+        String email
+) {
+    User user = userRepository.findByEmail(email)
+            .orElseThrow(() -> new RuntimeException("User not found"));
+
+    return expenseRepository
+            .getMonthlySpending(user.getId())
+            .stream()
+            .map(row -> new MonthlySpendingResponse(
+                    row[0].toString(),
+                    new BigDecimal(row[1].toString())
             ))
             .toList();
 }

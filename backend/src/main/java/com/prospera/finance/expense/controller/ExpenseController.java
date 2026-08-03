@@ -4,6 +4,7 @@ import com.prospera.finance.common.enums.ExpenseCategory;
 import com.prospera.finance.expense.dto.CreateExpenseRequest;
 import com.prospera.finance.expense.dto.DashboardResponse;
 import com.prospera.finance.expense.dto.ExpenseResponse;
+import com.prospera.finance.expense.dto.MonthlySpendingResponse;
 import com.prospera.finance.expense.service.ExpenseService;
 import jakarta.validation.Valid;
 import org.springframework.security.core.Authentication;
@@ -92,6 +93,14 @@ public List<ExpenseResponse> filterExpenses(
             authentication.getName(),
             category,
             expenseDate
+    );
+}
+@GetMapping("/monthly-spending")
+public List<MonthlySpendingResponse> getMonthlySpending(
+        Authentication authentication
+) {
+    return expenseService.getMonthlySpending(
+            authentication.getName()
     );
 }
 }
